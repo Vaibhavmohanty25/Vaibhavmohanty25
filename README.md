@@ -27,22 +27,24 @@ I build AI systems that turn complex information into clear, useful decisions. M
 <!-- OPEN-SOURCE:START -->
 ## Open-source contributions
 
-Recent public pull requests to repositories owned by others, ranked by last update.
+Recent public pull requests to repositories owned by others, ordered by latest activity. Open and closed pull requests are included. Only merged work is marked **Merged**.
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [Tuhin-SnapD/codemind](https://github.com/Tuhin-SnapD/codemind) | [Classify Python methods by their nearest enclosing definition #22](https://github.com/Tuhin-SnapD/codemind/pull/22) | Open |
 | [metraflaxtech-png/branchweft](https://github.com/metraflaxtech-png/branchweft) | [Test default merge-base selection with detached HEAD #7](https://github.com/metraflaxtech-png/branchweft/pull/7) | Open |
 | [Tuhin-SnapD/codemind](https://github.com/Tuhin-SnapD/codemind) | [Fix startup with the example local roots setting #21](https://github.com/Tuhin-SnapD/codemind/pull/21) | Open |
 
 [View all public contribution PRs](https://github.com/pulls?q=is%3Apr%20author%3AVaibhavmohanty25%20-user%3AVaibhavmohanty25%20is%3Apublic)
 
+_Refreshed daily by GitHub Actions._
+
 ### Bug reports and triage
 
-_Public issue reports will appear here as they become available._
-
-[View public issue reports](https://github.com/issues?q=is%3Aissue%20author%3AVaibhavmohanty25%20-user%3AVaibhavmohanty25%20is%3Apublic)
-
-_Updated daily by GitHub Actions._
+- **python-dotenv** · [Windows variable expansion #793](https://github.com/theskumar/python-dotenv/issues/793). Reported a case where two settings resolve to different hosts and shared a runnable example.
+- **CodeMind** · [Python method detection #12](https://github.com/Tuhin-SnapD/codemind/issues/12). Reproduced three parser errors and [submitted a fix with regression tests](https://github.com/Tuhin-SnapD/codemind/pull/22).
+- **CodeMind** · [Startup failure with the example environment #11](https://github.com/Tuhin-SnapD/codemind/issues/11). Traced the failure to an empty configuration value and [tested a fix](https://github.com/Tuhin-SnapD/codemind/pull/21).
+- **Branchweft** · [Detached HEAD behavior #3](https://github.com/metraflaxtech-png/branchweft/issues/3). [Added a test](https://github.com/metraflaxtech-png/branchweft/pull/7) that checks which commits and files Git compares when no branch is checked out.
 <!-- OPEN-SOURCE:END -->
 
 ## Let’s collaborate
