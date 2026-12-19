@@ -29,7 +29,10 @@ I build AI systems that turn complex information into clear, useful decisions. M
 
 Recent public pull requests to repositories owned by others, ranked by last update.
 
-_Public contributions will appear here as they become available._
+| Project | Contribution | Status |
+| --- | --- | --- |
+| [metraflaxtech-png/branchweft](https://github.com/metraflaxtech-png/branchweft) | [Test default merge-base selection with detached HEAD #7](https://github.com/metraflaxtech-png/branchweft/pull/7) | Open |
+| [Tuhin-SnapD/codemind](https://github.com/Tuhin-SnapD/codemind) | [Fix startup with the example local roots setting #21](https://github.com/Tuhin-SnapD/codemind/pull/21) | Open |
 
 [View all public contribution PRs](https://github.com/pulls?q=is%3Apr%20author%3AVaibhavmohanty25%20-user%3AVaibhavmohanty25%20is%3Apublic)
 
