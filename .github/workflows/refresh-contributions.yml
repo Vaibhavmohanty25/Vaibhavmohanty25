@@ -60,22 +60,21 @@ jobs:
           def label(text):
               return html.escape(' '.join(text.split())).replace('|', '&#124;').replace('[', '&#91;').replace(']', '&#93;').replace('*', '&#42;').replace('_', '&#95;').replace(chr(96), '&#96;')
 
-          def row(item, is_pr):
+          def row(item):
               url = item['html_url']
               project = urllib.parse.urlsplit(url).path.strip('/').split('/')[:2]
               project_name = '/'.join(project)
               state = 'Open' if item['state'] == 'open' else 'Closed'
-              if is_pr and item.get('pull_request', {}).get('merged_at'):
+              if item.get('pull_request', {}).get('merged_at'):
                   state = 'Merged'
-              elif is_pr and state == 'Closed':
+              elif state == 'Closed':
                   state = 'Closed (unmerged)'
               return f'| [{label(project_name)}](https://github.com/{project_name}) | [{label(item["title"])} #{item["number"]}]({url}) | {state} |'
 
-          def table(items, is_pr):
+          def table(items):
               if not items:
-                  return '_Public contributions will appear here as they become available._' if is_pr else '_Public issue reports will appear here as they become available._'
-              heading = 'Contribution' if is_pr else 'Issue'
-              return '\n'.join([f'| Project | {heading} | Status |', '| --- | --- | --- |', *(row(item, is_pr) for item in items)])
+                  return '_Public contributions will appear here as they become available._'
+              return '\n'.join(['| Project | Contribution | Status |', '| --- | --- | --- |', *(row(item) for item in items)])
 
           def search_link(kind, label_text):
               page = 'pulls' if kind == 'pr' else 'issues'
@@ -83,15 +82,27 @@ jobs:
               return f'[{label_text}](https://github.com/{page}?q={query})'
 
           prs, issues = search('pr'), search('issue')
+          dotenv_issue = 'https://github.com/theskumar/python-dotenv/issues/793'
+          codemind = 'https://github.com/Tuhin-SnapD/codemind'
+          triage = [
+              f'- **python-dotenv** · [Windows variable expansion #793]({dotenv_issue}). Reported a case where two settings resolve to different hosts and shared a runnable example.',
+              f'- **CodeMind** · [Python method detection #12]({codemind}/issues/12). Reproduced three parser errors and [submitted a fix with regression tests]({codemind}/pull/22).',
+              f'- **CodeMind** · [Startup failure with the example environment #11]({codemind}/issues/11). Traced the failure to an empty configuration value and [tested a fix]({codemind}/pull/21).',
+              '- **Branchweft** · [Detached HEAD behavior #3](https://github.com/metraflaxtech-png/branchweft/issues/3). [Added a test](https://github.com/metraflaxtech-png/branchweft/pull/7) that checks which commits and files Git compares when no branch is checked out.',
+          ]
+          for issue in issues:
+              url = issue['html_url']
+              if url != dotenv_issue:
+                  project = urllib.parse.urlsplit(url).path.split('/')[2]
+                  triage.append(f'- **{label(project)}** · [{label(issue["title"])} #{issue["number"]}]({url})')
           content = '\n\n'.join([
               '## Open-source contributions',
-              'Recent public pull requests to repositories owned by others, ranked by last update.',
-              table(prs, True),
+              'Recent public pull requests to repositories owned by others, ordered by latest activity. Open and closed pull requests are included. Only merged work is marked **Merged**.',
+              table(prs),
               search_link('pr', 'View all public contribution PRs'),
+              '_Refreshed daily by GitHub Actions._',
               '### Bug reports and triage',
-              table(issues, False),
-              search_link('issue', 'View public issue reports'),
-              '_Updated daily by GitHub Actions._',
+              '\n'.join(triage),
           ])
           path = Path('README.md')
           readme = path.read_text(encoding='utf-8')
