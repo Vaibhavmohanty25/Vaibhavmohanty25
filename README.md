@@ -31,13 +31,15 @@ Recent public pull requests to repositories owned by others, ranked by last upda
 
 _Public contributions will appear here as they become available._
 
-[View all public contribution PRs](https://github.com/pulls?q=is%3Apr+author%3AVaibhavmohanty25+-user%3AVaibhavmohanty25+is%3Apublic)
+[View all public contribution PRs](https://github.com/pulls?q=is%3Apr%20author%3AVaibhavmohanty25%20-user%3AVaibhavmohanty25%20is%3Apublic)
 
 ### Bug reports and triage
 
 _Public issue reports will appear here as they become available._
 
-[View public issue reports](https://github.com/issues?q=is%3Aissue+author%3AVaibhavmohanty25+-user%3AVaibhavmohanty25+is%3Apublic)
+[View public issue reports](https://github.com/issues?q=is%3Aissue%20author%3AVaibhavmohanty25%20-user%3AVaibhavmohanty25%20is%3Apublic)
+
+_Updated daily by GitHub Actions._
 <!-- OPEN-SOURCE:END -->
 
 ## Let’s collaborate
