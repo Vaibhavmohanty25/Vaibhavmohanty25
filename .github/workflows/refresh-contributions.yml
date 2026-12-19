@@ -1,0 +1,114 @@
+name: Refresh public contributions
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/refresh-contributions.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-contributions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh public pull requests and issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          import os
+          import re
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          owner = os.environ['PROFILE_OWNER']
+          base = f'author:{owner} -user:{owner} is:public'
+
+          def search(kind):
+              query = f'is:{kind} {base}'
+              parameters = urllib.parse.urlencode({
+                  'q': query, 'sort': 'updated', 'order': 'desc', 'per_page': 6,
+              })
+              request = urllib.request.Request(
+                  'https://api.github.com/search/issues?' + parameters,
+                  headers={
+                      'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                      'Accept': 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  result = json.load(response)
+              if result.get('incomplete_results'):
+                  raise RuntimeError('GitHub search returned incomplete results')
+              return result['items']
+
+          def label(text):
+              return html.escape(' '.join(text.split())).replace('|', '&#124;').replace('[', '&#91;').replace(']', '&#93;').replace('*', '&#42;').replace('_', '&#95;').replace(chr(96), '&#96;')
+
+          def row(item, is_pr):
+              url = item['html_url']
+              project = urllib.parse.urlsplit(url).path.strip('/').split('/')[:2]
+              project_name = '/'.join(project)
+              state = 'Open' if item['state'] == 'open' else 'Closed'
+              if is_pr and item.get('pull_request', {}).get('merged_at'):
+                  state = 'Merged'
+              elif is_pr and state == 'Closed':
+                  state = 'Closed (unmerged)'
+              return f'| [{label(project_name)}](https://github.com/{project_name}) | [{label(item["title"])} #{item["number"]}]({url}) | {state} |'
+
+          def table(items, is_pr):
+              if not items:
+                  return '_Public contributions will appear here as they become available._' if is_pr else '_Public issue reports will appear here as they become available._'
+              heading = 'Contribution' if is_pr else 'Issue'
+              return '\n'.join([f'| Project | {heading} | Status |', '| --- | --- | --- |', *(row(item, is_pr) for item in items)])
+
+          def search_link(kind, label_text):
+              page = 'pulls' if kind == 'pr' else 'issues'
+              query = urllib.parse.quote(f'is:{kind} {base}')
+              return f'[{label_text}](https://github.com/{page}?q={query})'
+
+          prs, issues = search('pr'), search('issue')
+          content = '\n\n'.join([
+              '## Open-source contributions',
+              'Recent public pull requests to repositories owned by others, ranked by last update.',
+              table(prs, True),
+              search_link('pr', 'View all public contribution PRs'),
+              '### Bug reports and triage',
+              table(issues, False),
+              search_link('issue', 'View public issue reports'),
+              '_Updated daily by GitHub Actions._',
+          ])
+          path = Path('README.md')
+          readme = path.read_text(encoding='utf-8')
+          pattern = r'<!-- OPEN-SOURCE:START -->.*?<!-- OPEN-SOURCE:END -->'
+          replacement = '<!-- OPEN-SOURCE:START -->\n' + content + '\n<!-- OPEN-SOURCE:END -->'
+          updated, count = re.subn(pattern, lambda _: replacement, readme, flags=re.S)
+          if count != 1:
+              raise RuntimeError('Expected one contribution section')
+          path.write_text(updated, encoding='utf-8')
+          PY
+      - name: Commit changes if needed
+        run: |
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'Refresh public contributions'
+          git push
