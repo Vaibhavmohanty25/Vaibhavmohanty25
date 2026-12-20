@@ -31,11 +31,11 @@ Recent public pull requests to repositories owned by others, ordered by latest a
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [apple/swift-distributed-tracing](https://github.com/apple/swift-distributed-tracing) | [Use the current Swift OTel repository in the tracing guide and Dinner sample #268](https://github.com/apple/swift-distributed-tracing/pull/268) | Open |
 | [Netflix/x-element](https://github.com/Netflix/x-element) | [Add a runnable Hello World example to the README #376](https://github.com/Netflix/x-element/pull/376) | Open |
 | [metraflaxtech-png/branchweft](https://github.com/metraflaxtech-png/branchweft) | [Test default merge-base selection with detached HEAD #7](https://github.com/metraflaxtech-png/branchweft/pull/7) | Merged |
 | [aws/aws-eks-best-practices](https://github.com/aws/aws-eks-best-practices) | [Correct the API Server label in the EKS scalability diagram #791](https://github.com/aws/aws-eks-best-practices/pull/791) | Open |
 | [apple/swift-collections-benchmark](https://github.com/apple/swift-collections-benchmark) | [Explain the default time per element in the first benchmark chart #39](https://github.com/apple/swift-collections-benchmark/pull/39) | Open |
-| [apple/swift-distributed-tracing](https://github.com/apple/swift-distributed-tracing) | [Use the current Swift OTel repository in the tracing guide and Dinner sample #268](https://github.com/apple/swift-distributed-tracing/pull/268) | Open |
 | [Netflix/dgs-examples-java](https://github.com/Netflix/dgs-examples-java) | [Fix README links to the shows data fetcher and query tests #205](https://github.com/Netflix/dgs-examples-java/pull/205) | Open |
 | [Tuhin-SnapD/codemind](https://github.com/Tuhin-SnapD/codemind) | [Classify Python methods by their nearest enclosing definition #22](https://github.com/Tuhin-SnapD/codemind/pull/22) | Merged |
 | [Tuhin-SnapD/codemind](https://github.com/Tuhin-SnapD/codemind) | [Fix startup with the example local roots setting #21](https://github.com/Tuhin-SnapD/codemind/pull/21) | Merged |
